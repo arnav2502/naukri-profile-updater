@@ -12,13 +12,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - run: npm install
+      - run: npm ci
 
       - run: npx playwright install --with-deps
 
-      - run: npx playwright test
+      - name: Run Playwright
         env:
           NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
           NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
+        run: npx playwright test
