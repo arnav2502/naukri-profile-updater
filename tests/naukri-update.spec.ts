@@ -20,11 +20,11 @@ test('Update Naukri Resume Headline', async ({ page }) => {
   await page.getByRole('link', { name: 'Login', exact: true }).click();
 
   await page.getByRole('textbox', {
-    name: /Enter your active Email ID/i
+    name: /Email ID \/ Username|Enter your active Email ID/i
   }).fill(email);
 
   await page.getByRole('textbox', {
-    name: /Enter your password/i
+    name: /Password|Enter your password/i
   }).fill(password);
 
   await page.getByRole('button', {

@@ -1,25 +1,43 @@
 name: Update Naukri Profile
 
 on:
+  schedule:
+    # 09:00 AM IST
+    - cron: '30 3 * * *'
+
   workflow_dispatch:
 
 jobs:
   update:
+
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
 
-      - run: npm ci
+      - name: Install packages
+        run: npm install
 
-      - run: npx playwright install --with-deps
+      - name: Install Browsers
+        run: npx playwright install --with-deps
 
-      - name: Run Playwright
+      - name: Run Script
+        run: npx playwright test
+
         env:
           NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
           NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
-        run: npx playwright test
+
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
